@@ -56,6 +56,10 @@
       <li class="sub"><a href="#gemini-cli">Gemini CLI</a></li>
       <li class="sub"><a href="#gemini-api">Gemini API</a></li>
       <li><a href="#other">Andere Clients und REST</a></li>
+      <li><a href="#examples">Beispiele</a></li>
+      <li class="sub"><a href="#examples-use">ioBroker benutzen</a></li>
+      <li class="sub"><a href="#examples-dev">Adapter entwickeln</a></li>
+      <li class="sub"><a href="#examples-ask">Dem Assistenten sagen, was er tun soll</a></li>
       <li><a href="#tips">Gut fragen</a></li>
       <li><a href="#contribute">Wissen beitragen</a></li>
     </ul>
@@ -87,11 +91,11 @@
             </tr>
             <tr>
               <td><code>search_adapter_development</code></td>
-              <td>Nur das, was Adapter-Entwickler brauchen: die Entwicklerdokumentation, die Vorlagen von create-adapter, ioBroker.example, @iobroker/testing, die Regeln des Repository-Checkers und geprüftes Community-Wissen. Kommt mit dem nächsten Server-Update.</td>
+              <td>Nur das, was Adapter-Entwickler brauchen: die Entwicklerdokumentation, die Vorlagen von create-adapter, ioBroker.example, @iobroker/testing, die Regeln des Repository-Checkers und geprüftes Community-Wissen.</td>
             </tr>
             <tr>
               <td><code>propose_knowledge</code></td>
-              <td>Schlägt einen neuen Eintrag für die Wissenssammlung vor. Nur Clients mit einem Schreib-Token der Maintainer sehen es.</td>
+              <td>Schlägt einen neuen Eintrag für die Wissenssammlung vor. Braucht ein Schreib-Token der Maintainer; ohne lehnt der Server den Aufruf ab.</td>
             </tr>
           </tbody>
         </table>
@@ -249,7 +253,69 @@ print(interaction.output_text)</code></pre></div>
       <div class="code" data-label="PowerShell"><pre><code>Invoke-RestMethod -Method Post -Uri https://rag.iobroker.net/query `
   -ContentType "application/json; charset=utf-8" `
   -Body ([Text.Encoding]::UTF8.GetBytes('{"question": "Wie lege ich in einem Adapter einen State an?", "top_k": 5}'))</code></pre></div>
-      <p>Die Antwort enthält <code>sources</code>, die Abschnitte mit Datei und Lizenz, die besten zuerst, und <code>context</code>, alle Abschnitte als ein Text, fertig für einen Prompt. <code>top_k</code> ist 1 bis 20. Alle Felder: <a href="https://github.com/bloop-herbert-bot/ioBrokerRAG/blob/main/docs/api.md">API-Beschreibung</a>.</p>
+      <p>Die Antwort enthält <code>sources</code>, die Abschnitte mit Datei und Lizenz, die besten zuerst, und <code>context</code>, alle Abschnitte als ein Text, fertig für einen Prompt. <code>top_k</code> ist 1 bis 20. <code>topic</code> grenzt die Suche ein: <code>docs</code> für die Benutzung von ioBroker, <code>dev</code> für die Adapter-Entwicklung (das, was <code>search_adapter_development</code> durchsucht), <code>adapter</code> für die Dokumentation einzelner Adapter. Alle Felder: <a href="https://github.com/bloop-herbert-bot/ioBrokerRAG/blob/main/docs/api.md">API-Beschreibung</a>.</p>
+    </section>
+
+    <section id="examples">
+      <h2>Beispiele</h2>
+      <p>Frag in deinen eigenen Worten, auf Deutsch, Englisch, Russisch oder in einer anderen Sprache. Der Assistent sucht, liest die Abschnitte und antwortet mit der Datei, aus der er sie hat. Die Fragen unten wurden am 17.12.2026 am Server ausprobiert. Zu jeder Frage nennt die Tabelle Dateien, die unter den ersten Treffern waren.</p>
+
+      <h3 id="examples-use">ioBroker benutzen</h3>
+      <p>Der Assistent nimmt <code>search_iobroker_docs</code>.</p>
+      <div class="table-wrap">
+        <table class="examples">
+          <thead>
+            <tr><th scope="col">Du fragst</th><th scope="col">Die Suche findet</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wie aktualisiere ich den js-controller?</td>
+              <td><code>admin/hosts.md</code> und <code>tutorial/updates.md</code> der ioBroker-Dokumentation</td>
+            </tr>
+            <tr>
+              <td>Wie sichere ich meine ioBroker-Installation und stelle sie wieder her?</td>
+              <td>Die Anleitungen <code>tutorial/restore.md</code> und <code>trouble/restore.md</code> der Dokumentation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="examples-dev">Adapter entwickeln</h3>
+      <p>Der Assistent nimmt <code>search_adapter_development</code>. Das durchsucht nur die Quellen für Entwickler, Anleitungen einzelner Adapter stören hier nicht.</p>
+      <div class="table-wrap">
+        <table class="examples">
+          <thead>
+            <tr><th scope="col">Du fragst</th><th scope="col">Die Suche findet</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wie bestätige ich in onStateChange einen Befehl, nachdem das Gerät geschaltet hat?</td>
+              <td><code>dev/adapterref.md</code> der Dokumentation und die <code>AGENTS.md</code> von ioBroker.example: den Wert, den das Gerät wirklich hat, mit <code>ack: true</code> schreiben</td>
+            </tr>
+            <tr>
+              <td>Gehört der build-Ordner eines TypeScript-Adapters ins Git-Repository?</td>
+              <td>Die Migrationsanleitung von create-adapter (<code>docs/updates/20261217_nogit.md</code>) und den Community-Eintrag zu <code>common.nogit</code></td>
+            </tr>
+            <tr>
+              <td>Verlangt der Repository-Checker macOS in der Testmatrix?</td>
+              <td>Den Community-Eintrag, dass er das nicht mehr tut, und den Code des Repository-Checkers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Treffer aus <a href="https://github.com/ioBroker/ai-knowledge">ioBroker/ai-knowledge</a> sind als <i>community knowledge, reviewed</i> markiert.</p>
+
+      <h3 id="examples-ask">Dem Assistenten sagen, was er tun soll</h3>
+      <p>Meistens fragst du einfach. Diese Anweisungen helfen, wenn du etwas Bestimmtes willst:</p>
+      <div class="code"><pre><code>Suche zuerst in der ioBroker-Doku: Wie aktualisiere ich den js-controller?
+
+Nimm search_adapter_development und schreib dann onStateChange für einen
+Schalter, der jeden Befehl mit ack: true bestätigt.
+
+Prüfe diese io-package.json gegen die Regeln des Repository-Checkers.
+
+Schlag das, was wir gerade herausgefunden haben, als Eintrag für ai-knowledge vor.</code></pre></div>
+      <p>Die letzte nutzt <code>propose_knowledge</code> und braucht ein Schreib-Token. Ohne Token kann der Assistent stattdessen einen Pull Request öffnen, siehe <a href="#contribute">Wissen beitragen</a>.</p>
     </section>
 
     <section id="tips">

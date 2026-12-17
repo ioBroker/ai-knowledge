@@ -56,6 +56,10 @@
       <li class="sub"><a href="#gemini-cli">Gemini CLI</a></li>
       <li class="sub"><a href="#gemini-api">Gemini API</a></li>
       <li><a href="#other">Other clients and REST</a></li>
+      <li><a href="#examples">Examples</a></li>
+      <li class="sub"><a href="#examples-use">Using ioBroker</a></li>
+      <li class="sub"><a href="#examples-dev">Developing adapters</a></li>
+      <li class="sub"><a href="#examples-ask">Telling the assistant</a></li>
       <li><a href="#tips">Asking good questions</a></li>
       <li><a href="#contribute">Add what you learned</a></li>
     </ul>
@@ -87,11 +91,11 @@
             </tr>
             <tr>
               <td><code>search_adapter_development</code></td>
-              <td>Only what adapter developers need: the developer documentation, the templates of create-adapter, ioBroker.example, @iobroker/testing, the rules of the repository checker and reviewed community knowledge. Comes with the next server update.</td>
+              <td>Only what adapter developers need: the developer documentation, the templates of create-adapter, ioBroker.example, @iobroker/testing, the rules of the repository checker and reviewed community knowledge.</td>
             </tr>
             <tr>
               <td><code>propose_knowledge</code></td>
-              <td>Proposes a new entry for the knowledge base. Only clients with a write token from the maintainers see it.</td>
+              <td>Proposes a new entry for the knowledge base. Needs a write token from the maintainers; without one the server refuses the call.</td>
             </tr>
           </tbody>
         </table>
@@ -248,7 +252,69 @@ print(interaction.output_text)</code></pre></div>
       <div class="code" data-label="PowerShell"><pre><code>Invoke-RestMethod -Method Post -Uri https://rag.iobroker.net/query `
   -ContentType "application/json" `
   -Body '{"question": "How do I create a state in an adapter?", "top_k": 5}'</code></pre></div>
-      <p>The answer contains <code>sources</code>, the passages with file and license, best first, and <code>context</code>, all passages as one text, ready for a prompt. <code>top_k</code> is 1 to 20. All fields: <a href="https://github.com/bloop-herbert-bot/ioBrokerRAG/blob/main/docs/api.md">API description</a>.</p>
+      <p>The answer contains <code>sources</code>, the passages with file and license, best first, and <code>context</code>, all passages as one text, ready for a prompt. <code>top_k</code> is 1 to 20. <code>topic</code> narrows the search: <code>docs</code> for using ioBroker, <code>dev</code> for adapter development (what <code>search_adapter_development</code> searches), <code>adapter</code> for the documentation of single adapters. All fields: <a href="https://github.com/bloop-herbert-bot/ioBrokerRAG/blob/main/docs/api.md">API description</a>.</p>
+    </section>
+
+    <section id="examples">
+      <h2>Examples</h2>
+      <p>Ask in your own words, in English, German, Russian or another language. The assistant searches, reads the passages and answers with the file it took them from. The questions below were tried on the server on 2026-12-17. For each question the table names files that were among the first results.</p>
+
+      <h3 id="examples-use">Using ioBroker</h3>
+      <p>The assistant uses <code>search_iobroker_docs</code>.</p>
+      <div class="table-wrap">
+        <table class="examples">
+          <thead>
+            <tr><th scope="col">You ask</th><th scope="col">The search finds</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>How do I update js-controller?</td>
+              <td><code>admin/hosts.md</code> and <code>tutorial/updates.md</code> of the ioBroker documentation</td>
+            </tr>
+            <tr>
+              <td>How do I back up my ioBroker installation and restore it?</td>
+              <td>The restore guide <code>tutorial/restore.md</code> and the documentation of the BackItUp adapter</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="examples-dev">Developing adapters</h3>
+      <p>The assistant uses <code>search_adapter_development</code>. It searches only the developer sources, so adapter manuals do not get in the way.</p>
+      <div class="table-wrap">
+        <table class="examples">
+          <thead>
+            <tr><th scope="col">You ask</th><th scope="col">The search finds</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>In onStateChange, how do I confirm a command after the device has switched?</td>
+              <td><code>dev/adapterref.md</code> of the documentation and the <code>AGENTS.md</code> of ioBroker.example: write the value the device really has, with <code>ack: true</code></td>
+            </tr>
+            <tr>
+              <td>Should the build folder of a TypeScript adapter be committed to git?</td>
+              <td>The migration guide of create-adapter (<code>docs/updates/20261217_nogit.md</code>) and the community entry about <code>common.nogit</code></td>
+            </tr>
+            <tr>
+              <td>Does the repository checker require macOS in the test matrix?</td>
+              <td>The community entry that it no longer does, and the code of the repository checker</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Results from <a href="https://github.com/ioBroker/ai-knowledge">ioBroker/ai-knowledge</a> are marked <i>community knowledge, reviewed</i>.</p>
+
+      <h3 id="examples-ask">Telling the assistant what to do</h3>
+      <p>Usually you just ask. These instructions help when you want something specific:</p>
+      <div class="code"><pre><code>Search the ioBroker docs first: how do I update js-controller?
+
+Use search_adapter_development, then write onStateChange for a switch
+that confirms every command with ack: true.
+
+Check this io-package.json against the rules of the repository checker.
+
+Propose what we just found out as an entry for ai-knowledge.</code></pre></div>
+      <p>The last one uses <code>propose_knowledge</code> and needs a write token. Without one, the assistant can open a pull request instead, see <a href="#contribute">Add what you learned</a>.</p>
     </section>
 
     <section id="tips">

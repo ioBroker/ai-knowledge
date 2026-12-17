@@ -375,6 +375,12 @@ td:first-child {
   white-space: nowrap;
 }
 
+/* Examples: a question in the first column, so it wraps and both columns share the width */
+.examples td:first-child {
+  white-space: normal;
+  width: 45%;
+}
+
 @media (max-width: 40rem) {
   thead {
     display: none;
@@ -390,6 +396,11 @@ td:first-child {
   td:first-child {
     padding-bottom: 0.2rem;
     border-bottom: 0;
+  }
+
+  .examples td:first-child {
+    width: auto;
+    font-weight: 600;
   }
 
   .wordmark .logo {
