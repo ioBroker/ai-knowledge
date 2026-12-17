@@ -11,7 +11,8 @@ The model writes one comment as described in REVIEW.md. Later runs update that c
     python tools/ai_review.py --repo ioBroker/ai-knowledge --pr 12 --dry-run   # prints the prompt, calls no model
 
 Environment: GITHUB_TOKEN; OPENROUTER_API_KEY (without it the review is skipped with a notice);
-AI_REVIEW_MODEL (default below); AI_REVIEW_API (default https://openrouter.ai/api/v1); RAG_URL.
+AI_REVIEW_MODEL and AI_REVIEW_MAX_TOKENS (defaults below); AI_REVIEW_API (default https://openrouter.ai/api/v1);
+RAG_URL.
 """
 from __future__ import annotations
 
@@ -31,6 +32,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MODEL = "deepseek/deepseek-v4-pro"
+# Reasoning tokens count against max_tokens on OpenRouter. With 8000, DeepSeek spent all of them on reasoning
+# for long entries and returned no text (finish_reason "length").
+DEFAULT_MAX_TOKENS = 32000
 API = os.environ.get("AI_REVIEW_API") or "https://openrouter.ai/api/v1"
 RAG = os.environ.get("RAG_URL") or "https://rag.iobroker.net"
 GITHUB_API = "https://api.github.com"
@@ -324,7 +328,8 @@ def user_prompt(entries: list[dict], removed: list[str], titles: list[str]) -> s
 
 def call_model(model: str, system: str, user: str) -> str:
     key = os.environ["OPENROUTER_API_KEY"]
-    body = {"model": model, "temperature": 0.2, "max_tokens": 8000,
+    max_tokens = int(os.environ.get("AI_REVIEW_MAX_TOKENS") or DEFAULT_MAX_TOKENS)
+    body = {"model": model, "temperature": 0.2, "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     request = urllib.request.Request(
         f"{API}/chat/completions", data=json.dumps(body).encode(),
@@ -337,8 +342,12 @@ def call_model(model: str, system: str, user: str) -> str:
         raise SystemExit(f"model request failed: HTTP {error.code} {error.read().decode('utf-8', 'replace')[:500]}")
     if answer.get("error"):
         raise SystemExit(f"model request failed: {answer['error']}")
-    content = (answer.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+    choice = (answer.get("choices") or [{}])[0]
+    content = choice.get("message", {}).get("content") or ""
     if not content.strip():
+        if choice.get("finish_reason") == "length":
+            raise SystemExit(f"model used all {max_tokens} tokens, reasoning included, before it wrote the review: "
+                             "raise the repository variable AI_REVIEW_MAX_TOKENS")
         raise SystemExit(f"model returned no text: {json.dumps(answer)[:500]}")
     return content.strip()
 

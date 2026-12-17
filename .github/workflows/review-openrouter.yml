@@ -4,7 +4,7 @@ name: AI review (OpenRouter)
 # (CODEOWNERS). Pull requests without changed entries get no comment.
 #
 # Needs the secret OPENROUTER_API_KEY; without it the job only prints a notice. Another model: repository variable
-# AI_REVIEW_MODEL, e.g. deepseek/deepseek-v4.1-flash. Again by hand: Actions > AI review (OpenRouter) > Run workflow.
+# AI_REVIEW_MODEL, e.g. deepseek/deepseek-v4.1-flash. Token budget incl. reasoning: AI_REVIEW_MAX_TOKENS. Again by hand: Actions > AI review (OpenRouter) > Run workflow.
 #
 # It starts when the workflow Check of a pull request has finished, also for pull requests from forks (GitHub blocks
 # pull_request_target in public repositories). workflow_run runs the workflow and the script of main with the secret;
@@ -70,3 +70,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
+          AI_REVIEW_MAX_TOKENS: ${{ vars.AI_REVIEW_MAX_TOKENS }}
