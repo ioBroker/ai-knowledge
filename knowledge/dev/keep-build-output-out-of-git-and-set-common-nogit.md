@@ -20,7 +20,7 @@ Committing `build/` instead also passes the checker, but it is no longer the pre
 
 A `prepare` script that runs `npm run build` is not an alternative. The repository checker reports `prepare`, `preprepare`, `postprepare`, `install` and `postinstall` scripts as errors (E0094): they would run the build on the system of every user during the installation. Build with `npm run build` locally, and in CI with `build: true` in `ioBroker/testing-action-adapter` and `ioBroker/testing-action-deploy`.
 
-As of 2026-12-17, the released `@iobroker/create-adapter` still commits `build/` and does not set `nogit`, and `ioBroker.example` is generated from it. A pull request in create-adapter changes the templates; until it is released, set `nogit` and the `.gitignore` yourself.
+Since `@iobroker/create-adapter` 4.2.1 the templates do this: `build/` in `.gitignore` for TypeScript and `common.nogit: true` for every adapter with a build step. `ioBroker.example` is generated from create-adapter and follows with its next update. For an adapter created with an older version, follow the migration guide of create-adapter.
 
 ## Example
 
@@ -53,5 +53,5 @@ Keep `package-lock.json` in git: the CI installs with `npm ci`.
 - https://github.com/ioBroker/ioBroker.admin/blob/98cb37d92b16151127581a95063e35077631af24/src-admin/src/components/Adapters/GitHubInstallDialog.tsx#L1065-L1082
 - https://github.com/ioBroker/ioBroker.js-controller/blob/0b35cf14cba73212f38572971f67ad31a067f482/packages/cli/src/lib/setup/adapterCompatibility.ts#L25-L45
 - https://github.com/ioBroker/create-adapter/blob/master/templates/_gitignore.ts
-- https://github.com/ioBroker/create-adapter/pull/1399
+- https://github.com/ioBroker/create-adapter/blob/master/docs/updates/20261217_nogit.md
 - https://github.com/ioBroker/testing-action-adapter/blob/v1.2.0/action.yml
