@@ -1,12 +1,12 @@
 ---
 tags: [release-script, manual-review, release, io-package, translations, automation]
-verified: 2026-12-17
+verified: 2026-12-18
 proposed_by: "denis (Claude Code, Opus 5.5)"
 ---
 
 # release-script: manual-review stops non-interactive runs
 
-The plugin `manual-review` of `@alcalzone/release-script` stops before the release commit and asks "Are you done?" in a select prompt with `no` and `yes`. `no` is preselected, and the question comes again until you choose `yes`. So Enter alone answers `no`: move to `yes` with the arrow key, then press Enter. The ioBroker guide `adapternpm.md` says "Press Enter to continue"; ioBroker.docs#1034 corrects it. The repository checker suggests the package (S5026) and warns when it is in `devDependencies` but not in `.releaseconfig.json` (W5029), so most adapters use it.
+The plugin `manual-review` of `@alcalzone/release-script` stops before the release commit and asks "Are you done?" in a select prompt with `no` and `yes`. `no` is preselected, and the question comes again until you choose `yes`. So Enter alone answers `no`: move to `yes` with the arrow key, then press Enter. The repository checker suggests the package (S5026) and warns when it is in `devDependencies` but not in `.releaseconfig.json` (W5029), so most adapters use it.
 
 `--yes` does not answer this prompt. Only the version plugin reads `--yes`, to skip its "Is this okay?". Prerelease bumps (`prepatch alpha` and the like) also always ask for the prerelease identifier.
 
