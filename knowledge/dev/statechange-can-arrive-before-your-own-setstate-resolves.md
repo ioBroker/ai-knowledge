@@ -10,7 +10,7 @@ An adapter that subscribes to a state it also writes gets a `stateChange` event 
 
 The reason is that the two travel on different connections. The answer to `setState` comes over the command connection to the states database, the event over a second connection that carries only the subscriptions. Nothing keeps the order across two connections. This holds for jsonl too: its server speaks the Redis protocol, and the adapter uses the same client with the same two connections. The order in which the server writes to the two connections only changes how often the event comes first.
 
-With one write at a time the order usually looks stable with the jsonl database (js-controller 7.2 and 8.0.0 or later), so a test does not show the problem. It appears as soon as two writes are in flight, e.g. when two messages of a device arrive together. In the betas of 8.0.0 before beta.10 the event came first in most single writes as well (ioBroker.js-controller#3720).
+With one write at a time the order usually looks stable with the jsonl database (js-controller 7.2 and 8.0.0 or later), so a test does not show the problem. It appears as soon as two writes are in flight, e.g. when two messages of a device arrive together. In the betas of 8.0.0 before the fix in beta.10 (ioBroker.js-controller#3720) the event came first in 249 to 495 of 600 single writes as well.
 
 Measured with jsonl on Linux, client and states server in separate processes, two IDs written without waiting for the first write, 600 rounds:
 
