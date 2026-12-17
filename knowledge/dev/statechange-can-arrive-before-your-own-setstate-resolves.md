@@ -1,24 +1,25 @@
 ---
 tags: [states, setstate, statechange, echo, js-controller]
-applies_to: "js-controller >= 7.2"
 verified: 2026-12-17
 proposed_by: "ticaki (Claude Code, Opus 5.5)"
 ---
 
 # stateChange can arrive before your own setState resolves
 
-An adapter that subscribes to a state it also writes gets a `stateChange` event for its own write. The order of this event and the resolved `setState` promise (or its callback) is not guaranteed. Code that runs after `await this.setState(...)` may therefore run too late for the event handler.
+An adapter that subscribes to a state it also writes gets a `stateChange` event for its own write. The order of this event and the resolved `setState` promise (or its callback) is not guaranteed: no version of js-controller and no database promises it. Code that runs after `await this.setState(...)` may therefore run too late for the event handler.
+
+The reason is that the two travel on different connections. The answer to `setState` comes over the command connection to the states database, the event over a second connection that carries only the subscriptions. Nothing keeps the order across two connections.
 
 With one write at a time the order usually looks stable with the jsonl database, so a test does not show the problem. It appears as soon as two writes are in flight, e.g. when two messages of a device arrive together.
 
-Measured with jsonl, client and states server in separate processes, two IDs written without waiting for the first write, 600 rounds:
+Measured with jsonl on Linux, client and states server in separate processes, two IDs written without waiting for the first write, 600 rounds:
 
 | js-controller | 1st write: event first | 2nd write: event first |
 |---|---|---|
 | 7.2.5 | 5 of 600 | 599 of 600 |
 | 8.0.2 | 0 of 600 | 600 of 600 |
 
-With Redis and js-controller 7.2.5 the event came first in 59 of 600 writes even with a single write at a time.
+Other setups are not safe either. With jsonl under Windows the event of the 2nd write came first in 41 and 52 of 600 rounds (js-controller 8.0). With Redis 7.0.15 and js-controller 8.0 it came first in 60 and 62 of 600 rounds. With Redis and js-controller 7.2.5 the event came first in 59 of 600 writes even with a single write at a time.
 
 ## What goes wrong
 
@@ -57,3 +58,5 @@ The same applies to any flag, cache or timer that `onStateChange` reads: set it 
 - https://github.com/ioBroker/ioBroker.mqtt/issues/732
 - https://github.com/ioBroker/ioBroker.mqtt/pull/733
 - https://github.com/ioBroker/ioBroker.js-controller/pull/3720
+- https://github.com/ioBroker/ioBroker.js-controller/blob/6106e08ba766eb92a14b7032380cfc4ccdba0ad6/packages/db-states-redis/src/lib/states/statesInRedisClient.ts#L278
+- https://github.com/ioBroker/ioBroker.js-controller/blob/6106e08ba766eb92a14b7032380cfc4ccdba0ad6/packages/db-states-redis/src/lib/states/statesInRedisClient.ts#L602
