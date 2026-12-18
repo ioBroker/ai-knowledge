@@ -28,7 +28,7 @@ With the default inputs it runs two npm scripts: `test:unit`, only if it exists,
 
 ## Why it matters
 
-create-adapter, up to the current 4.2.1, never generates `test:unit`. It names the mocha script `test:js` for JavaScript and `test:ts` for TypeScript, with `"test": "npm run test:js && npm run test:package"` (or `test:ts`). So the `*.test.js` and `*.test.ts` files of a generated adapter never run in CI. The job is green anyway, the log only says "No unit tests defined, skipping...". Locally `npm test` runs them, so nobody notices. create-adapter issue #1307 reports this. create-adapter#1401 renames the script to `test:unit` for the first release after 4.2.1 and adds a migration guide for existing adapters (`docs/updates/20261217_unit_tests_in_ci.md`).
+create-adapter up to 4.2.1 never generates `test:unit`. It names the mocha script `test:js` for JavaScript and `test:ts` for TypeScript, with `"test": "npm run test:js && npm run test:package"` (or `test:ts`). So the `*.test.js` and `*.test.ts` files of an adapter generated with it never run in CI. The job is green anyway, the log only says "No unit tests defined, skipping...". Locally `npm test` runs them, so nobody notices. create-adapter issue #1307 reports this. Since create-adapter 4.3.0 the script is called `test:unit` (create-adapter#1401); its migration guide `docs/updates/20261217_unit_tests_in_ci.md` shows the change for existing adapters.
 
 ioBroker.starline is an example. PR #359 added offline tests. As PR #371 states, they ran as `test:js` and never in CI, although CI was green. #371 renamed the script to `test:unit`, and CI runs the tests since then.
 
