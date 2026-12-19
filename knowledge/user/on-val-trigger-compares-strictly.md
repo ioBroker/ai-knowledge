@@ -1,0 +1,32 @@
+---
+tags: [javascript, scripts, trigger, types]
+applies_to: "ioBroker.javascript 10.4.4 to 10.7.4"
+verified: 2026-12-19
+proposed_by: "Claude Code, Opus 5.5"
+---
+
+# A trigger with `val: true` never fires when the state holds the number 1
+
+`on({ id, val })` compares with `===`, without type conversion. The documentation only says that the new value "must be
+equal to given one". A script with `val: true` stays silent when the state holds `1` or `"true"`. Nothing is logged, so
+the script looks healthy. This is dangerous for alarms, because nobody notices until the alarm is needed.
+
+Look at the value the state really holds, for example with `log(typeof getState(id).val)`, and use exactly that type.
+If the type is not certain, subscribe without `val` and compare inside the callback.
+
+## Example
+
+    // does not fire for 1
+    on({ id: 'adapter.0.detector.alarm', val: true }, () => log('alarm'));
+
+    // fires for true and for 1
+    on({ id: 'adapter.0.detector.alarm', change: 'ne' }, obj => {
+        if (obj.state.val === true || obj.state.val === 1) {
+            log('alarm');
+        }
+    });
+
+## Sources
+
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/patternCompareFunctions.ts#L100-L103
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/docs/en/javascript.md#L230
