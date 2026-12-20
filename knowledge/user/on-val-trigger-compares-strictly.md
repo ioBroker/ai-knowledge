@@ -1,7 +1,7 @@
 ---
 tags: [javascript, scripts, trigger, types]
-applies_to: "ioBroker.javascript 10.4.4 to 10.7.4"
-verified: 2026-12-19
+applies_to: "javascript >= 7.0.0"
+verified: 2026-12-20
 proposed_by: "Claude Code, Opus 5.5"
 ---
 
@@ -13,6 +13,9 @@ the script looks healthy. This is dangerous for alarms, because nobody notices u
 
 Look at the value the state really holds, for example with `log(typeof getState(id).val)`, and use exactly that type.
 If the type is not certain, subscribe without `val` and compare inside the callback.
+
+The same holds for `valNe`, `oldVal`, `oldValNe` and for `change: 'eq'` and `change: 'ne'`: all of them compare with
+`===` or `!==`. For `eq` the documentation even shows `state.val == oldState.val`, which is wrong.
 
 ## Example
 
@@ -29,4 +32,8 @@ If the type is not certain, subscribe without `val` and compare inside the callb
 ## Sources
 
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/patternCompareFunctions.ts#L100-L103
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/patternCompareFunctions.ts#L58-L63
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/patternCompareFunctions.ts#L120-L148
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/docs/en/javascript.md#L222
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/docs/en/javascript.md#L230
+- https://github.com/ioBroker/ioBroker.javascript/blob/v7.0.0/lib/patternCompareFunctions.js#L96-L100
