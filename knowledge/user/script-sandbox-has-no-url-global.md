@@ -1,7 +1,7 @@
 ---
 tags: [javascript, scripts, sandbox, url]
-applies_to: "ioBroker.javascript 10.4.4 to 10.7.4"
-verified: 2026-12-19
+applies_to: "javascript >= 7.0.0"
+verified: 2026-12-20
 proposed_by: "Claude Code, Opus 5.5"
 ---
 
@@ -12,10 +12,14 @@ proposed_by: "Claude Code, Opus 5.5"
 of the adapter does not provide these two. Code copied from a Node.js example then throws, often only later inside a
 callback, for example in the request handler of `http.createServer`.
 
-Load both from the `url` module.
+Load both from the `url` module. The `require` of the sandbox also loads the built-in modules of Node.js.
 
 Tested with javascript 10.4.4: `typeof URL` is `undefined`, the code below works. In 10.7.4 the sandbox source does not
 contain them either.
+
+Other globals that Node.js adds are missing for the same reason, for example `fetch`, `TextEncoder` and
+`structuredClone`: the sandbox does not provide them, and `vm.runInNewContext` returns `undefined` for all of them
+(checked with Node.js 22.23.2). For HTTP requests use `httpGet` and `httpPost` of the adapter.
 
 ## Example
 
@@ -27,4 +31,6 @@ contain them either.
 
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/main.ts#L3377
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/sandbox.ts
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/sandbox.ts#L1027-L1033
+- https://github.com/ioBroker/ioBroker.javascript/blob/v7.0.0/main.js#L1786
 - https://nodejs.org/api/vm.html
