@@ -331,15 +331,33 @@ Schlag das, was wir gerade herausgefunden haben, als Eintrag für ai-knowledge v
 (MCP server https://rag.iobroker.net/mcp) for the API, the templates and the
 rules of the repository checker. When you verified something the documentation
 does not say, offer a pull request to https://github.com/ioBroker/ai-knowledge.</code></pre></div>
-      <p>Für deine eigene Installation, wenn ein Assistent Skripte schreibt oder eine Visualisierung für dich baut: Schreib das in seine Anweisungen, zum Beispiel in <code>CLAUDE.md</code>. Er sammelt dann Stolperfallen, prüft sie und fragt dich, bevor er etwas einreicht:</p>
-      <div class="code"><pre><code>When you work with ioBroker and something behaves differently from the
-documentation, note it in a local file: version, symptom, cause, solution.
-At the end of the task, search the ioBroker RAG (MCP server
-https://rag.iobroker.net/mcp) for it. If it is not covered, verify it in the
-source code of the newest version and link the lines. Drop it if you cannot
-verify it. Remove names, IP addresses, object IDs and credentials. Show me the
-finished text. If I agree, offer it to https://github.com/ioBroker/ai-knowledge
-as an entry in knowledge/user/ that follows AGENTS.md.</code></pre></div>
+      <p>Für deine eigene Installation, wenn ein Assistent Skripte schreibt oder eine Visualisierung für dich baut, gibt es zwei Wege. <b>Nur bei Bedarf:</b> Ist etwas Unerwartetes passiert, kopier das am Ende in den Chat. Nur dann verbraucht es Tokens:</p>
+      <div class="code"><pre><code>Something in this task behaved differently from the ioBroker documentation.
+Search the ioBroker RAG (https://rag.iobroker.net/mcp) once for it. If it is not
+covered, verify it in the source code; do not test it on my running system.
+Then write it up in English for the issue form of ioBroker/ai-knowledge:
+version, symptom, cause, solution, source links. Name only versions you checked.
+Leave out names, IP addresses, object IDs and credentials, also in the search.
+Show me the text, do not submit it.</code></pre></div>
+      <p><b>Dauerhaft:</b> Arbeitet ein Assistent oft an deiner Installation, schreib das in seine Anweisungen, zum Beispiel in <code>CLAUDE.md</code>, <code>AGENTS.md</code> oder <code>GEMINI.md</code>. Er kennt dann deine Regeln und die Stolperfallen, die er schon gefunden hat:</p>
+      <div class="code"><pre><code>ioBroker: read conventions.md first (my rules, known pitfalls). Keep it under
+100 lines; move details into topic files and read only the one you need.
+
+Not sure, or not covered there? Search the ioBroker RAG
+(https://rag.iobroker.net/mcp) once per topic, not for every step.
+
+Behaves differently from the documentation? Verify it in the source code and
+add it: version, symptom, cause, solution, source, date. Name only versions you
+checked. After an update, check only the affected entries again.
+
+Never test on my running system without asking. Never put names, IP addresses
+or credentials into a search, and no credentials into these files.
+
+New and verified? Ask me once, at the end of the task. Only if I agree, write
+it in English without private data or object IDs and offer it to
+https://github.com/ioBroker/ai-knowledge: as an entry in knowledge/user/ that
+follows AGENTS.md, or through the issue form. If an entry exists, improve it.</code></pre></div>
+      <p>Der dauerhafte Weg kostet in jeder Sitzung Tokens: Der Assistent liest die Anweisung und die <code>conventions.md</code> jedes Mal, und jede Suche fügt Textstellen hinzu. Halte die Datei deshalb kurz. Eine Stolperfalle zu prüfen und aufzuschreiben kostet zusätzlich. Ein Assistent ohne Zugriff auf deine Dateien kann keine <code>conventions.md</code> führen, nimm dort den ersten Text. Ohne Assistent füllst du das <a href="https://github.com/ioBroker/ai-knowledge/issues/new?template=knowledge.yml">Issue-Formular</a> selbst aus.</p>
     </section>
 
     <section id="contribute">
