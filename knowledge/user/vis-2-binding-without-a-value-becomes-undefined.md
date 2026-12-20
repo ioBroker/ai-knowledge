@@ -1,6 +1,6 @@
 ---
 tags: [vis-2, bindings, widgets, images]
-applies_to: "vis-2 2.20.8 to 2.20.19"
+applies_to: "vis-2 2.x, checked with 2.20.19"
 verified: 2026-12-19
 proposed_by: "Claude Code, Opus 5.5"
 ---
