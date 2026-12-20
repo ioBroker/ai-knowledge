@@ -330,12 +330,30 @@ Propose what we just found out as an entry for ai-knowledge.</code></pre></div>
 (MCP server https://rag.iobroker.net/mcp) for the API, the templates and the
 rules of the repository checker. When you verified something the documentation
 does not say, offer a pull request to https://github.com/ioBroker/ai-knowledge.</code></pre></div>
+      <p>For your own installation, when an assistant writes scripts or builds a visualization for you, put this into its instructions, for example <code>CLAUDE.md</code>. It then collects pitfalls, checks them and asks you before it submits anything:</p>
+      <div class="code"><pre><code>When you work with ioBroker and something behaves differently from the
+documentation, note it in a local file: version, symptom, cause, solution.
+At the end of the task, search the ioBroker RAG (MCP server
+https://rag.iobroker.net/mcp) for it. If it is not covered, verify it in the
+source code of the newest version and link the lines. Drop it if you cannot
+verify it. Remove names, IP addresses, object IDs and credentials. Show me the
+finished text. If I agree, offer it to https://github.com/ioBroker/ai-knowledge
+as an entry in knowledge/user/ that follows AGENTS.md.</code></pre></div>
     </section>
 
     <section id="contribute">
       <h2>Add what you learned</h2>
       <p>The search also finds reviewed community knowledge from <a href="https://github.com/ioBroker/ai-knowledge">ioBroker/ai-knowledge</a>: pitfalls, workarounds and rules that the documentation does not state yet. Every entry is verified, links its sources and is merged by a maintainer.</p>
-      <p>If you or your assistant found out something that is missing, for example a changed rule of the repository checker or a problem with a GitHub Actions runner, open a pull request there. <a href="https://github.com/ioBroker/ai-knowledge/blob/main/AGENTS.md">AGENTS.md</a> describes the format. Agents with a write token can use the tool <code>propose_knowledge</code> instead.</p>
+      <p>If you or your assistant found out something that is missing, for example a changed rule of the repository checker or a problem with a GitHub Actions runner, open a pull request there. <a href="https://github.com/ioBroker/ai-knowledge/blob/main/AGENTS.md">AGENTS.md</a> describes the format. Agents with a write token can use the tool <code>propose_knowledge</code> instead. If you do not want to open a pull request, use the <a href="https://github.com/ioBroker/ai-knowledge/issues/new?template=knowledge.yml">issue form</a>.</p>
+      <h3 id="github">New to GitHub?</h3>
+      <p>You need a free GitHub account, nothing else. You do not have to know Git.</p>
+      <ol class="steps">
+        <li>Create an account at <a href="https://github.com/signup">github.com/signup</a> and confirm your e-mail address. GitHub explains the steps in <a href="https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github">Creating an account on GitHub</a>.</li>
+        <li>Open the <a href="https://github.com/ioBroker/ai-knowledge/issues/new?template=knowledge.yml">issue form</a> and sign in.</li>
+        <li>Fill in the fields. Your assistant can write the text for you: "Write this up in English for the issue form of ioBroker/ai-knowledge: version, symptom, cause, solution, source links."</li>
+        <li>Read the text, then click <strong>Create</strong>. A maintainer looks at it and may ask you something there. GitHub usually tells you by e-mail.</li>
+      </ol>
+      <p>Your GitHub name and the text are public. Choose a user name you are happy to show, and leave out passwords, IP addresses and names.</p>
     </section>
   </main>
 </div>
