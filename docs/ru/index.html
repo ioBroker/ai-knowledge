@@ -332,12 +332,30 @@ print(interaction.output_text)</code></pre></div>
 (MCP server https://rag.iobroker.net/mcp) for the API, the templates and the
 rules of the repository checker. When you verified something the documentation
 does not say, offer a pull request to https://github.com/ioBroker/ai-knowledge.</code></pre></div>
+      <p>Для вашей собственной установки, если ассистент пишет для вас скрипты или создаёт визуализацию, добавьте это в его инструкции, например в <code>CLAUDE.md</code>. Тогда он собирает подводные камни, проверяет их и спрашивает вас, прежде чем что-либо отправить:</p>
+      <div class="code"><pre><code>When you work with ioBroker and something behaves differently from the
+documentation, note it in a local file: version, symptom, cause, solution.
+At the end of the task, search the ioBroker RAG (MCP server
+https://rag.iobroker.net/mcp) for it. If it is not covered, verify it in the
+source code of the newest version and link the lines. Drop it if you cannot
+verify it. Remove names, IP addresses, object IDs and credentials. Show me the
+finished text. If I agree, offer it to https://github.com/ioBroker/ai-knowledge
+as an entry in knowledge/user/ that follows AGENTS.md.</code></pre></div>
     </section>
 
     <section id="contribute">
       <h2>Поделиться знаниями</h2>
       <p>Поиск находит и проверенные знания сообщества из <a href="https://github.com/ioBroker/ai-knowledge">ioBroker/ai-knowledge</a>: подводные камни, обходные пути и правила, которых ещё нет в документации. Каждая запись проверена, ссылается на свои источники и принимается мейнтейнером.</p>
-      <p>Если вы или ваш ассистент выяснили что-то, чего там не хватает, например изменённое правило repository checker или проблему с раннером GitHub Actions, откройте там pull request. Формат описан в <a href="https://github.com/ioBroker/ai-knowledge/blob/main/AGENTS.md">AGENTS.md</a>, записи пишутся на английском. Агенты с токеном записи могут вместо этого использовать инструмент <code>propose_knowledge</code>.</p>
+      <p>Если вы или ваш ассистент выяснили что-то, чего там не хватает, например изменённое правило repository checker или проблему с раннером GitHub Actions, откройте там pull request. Формат описан в <a href="https://github.com/ioBroker/ai-knowledge/blob/main/AGENTS.md">AGENTS.md</a>, записи пишутся на английском. Агенты с токеном записи могут вместо этого использовать инструмент <code>propose_knowledge</code>. Если вы не хотите открывать pull request, используйте <a href="https://github.com/ioBroker/ai-knowledge/issues/new?template=knowledge.yml">форму issue</a>.</p>
+      <h3 id="github">Впервые на GitHub?</h3>
+      <p>Нужен только бесплатный аккаунт GitHub. Знать Git не обязательно.</p>
+      <ol class="steps">
+        <li>Создайте аккаунт на <a href="https://github.com/signup">github.com/signup</a> и подтвердите адрес электронной почты. Шаги описаны в документации GitHub: <a href="https://docs.github.com/ru/get-started/start-your-journey/creating-an-account-on-github">создание аккаунта на GitHub</a>.</li>
+        <li>Откройте <a href="https://github.com/ioBroker/ai-knowledge/issues/new?template=knowledge.yml">форму issue</a> и войдите в аккаунт.</li>
+        <li>Заполните поля. Ассистент может написать текст за вас: «Напиши это на английском для формы issue в ioBroker/ai-knowledge: версия, симптом, причина, решение, источники».</li>
+        <li>Прочитайте текст и нажмите <strong>Create</strong>. Мейнтейнер посмотрит его и, возможно, задаст там вопрос. Обычно GitHub сообщает об этом по электронной почте.</li>
+      </ol>
+      <p>Ваше имя на GitHub и текст видны всем. Выберите имя пользователя, которое можно показывать, и уберите пароли, IP-адреса и имена.</p>
     </section>
   </main>
 </div>
