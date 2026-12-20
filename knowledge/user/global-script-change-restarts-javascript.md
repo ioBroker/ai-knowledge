@@ -36,3 +36,4 @@ Before version 9.0.0 deleting an enabled global script did not restart the insta
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/docs/en/javascript.md#L119-L121
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.4.4/src/main.ts#L997-L1043
 - https://github.com/ioBroker/ioBroker.javascript/blob/v8.9.2/main.js#L509
+- https://github.com/ioBroker/ioBroker.javascript/pull/2549
