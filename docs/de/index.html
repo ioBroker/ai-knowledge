@@ -331,12 +331,30 @@ Schlag das, was wir gerade herausgefunden haben, als Eintrag für ai-knowledge v
 (MCP server https://rag.iobroker.net/mcp) for the API, the templates and the
 rules of the repository checker. When you verified something the documentation
 does not say, offer a pull request to https://github.com/ioBroker/ai-knowledge.</code></pre></div>
+      <p>Für deine eigene Installation, wenn ein Assistent Skripte schreibt oder eine Visualisierung für dich baut: Schreib das in seine Anweisungen, zum Beispiel in <code>CLAUDE.md</code>. Er sammelt dann Stolperfallen, prüft sie und fragt dich, bevor er etwas einreicht:</p>
+      <div class="code"><pre><code>When you work with ioBroker and something behaves differently from the
+documentation, note it in a local file: version, symptom, cause, solution.
+At the end of the task, search the ioBroker RAG (MCP server
+https://rag.iobroker.net/mcp) for it. If it is not covered, verify it in the
+source code of the newest version and link the lines. Drop it if you cannot
+verify it. Remove names, IP addresses, object IDs and credentials. Show me the
+finished text. If I agree, offer it to https://github.com/ioBroker/ai-knowledge
+as an entry in knowledge/user/ that follows AGENTS.md.</code></pre></div>
     </section>
 
     <section id="contribute">
       <h2>Wissen beitragen</h2>
       <p>Die Suche findet auch geprüftes Community-Wissen aus <a href="https://github.com/ioBroker/ai-knowledge">ioBroker/ai-knowledge</a>: Stolperfallen, Workarounds und Regeln, die noch nicht in der Dokumentation stehen. Jeder Eintrag ist überprüft, verlinkt seine Quellen und wird von einem Maintainer gemergt.</p>
-      <p>Hast du oder dein Assistent etwas herausgefunden, das fehlt, zum Beispiel eine geänderte Regel des Repository-Checkers oder ein Problem mit einem Runner von GitHub Actions, dann öffne dort einen Pull Request. Das Format steht in der <a href="https://github.com/ioBroker/ai-knowledge/blob/main/AGENTS.md">AGENTS.md</a>, die Einträge sind auf Englisch. Agenten mit Schreib-Token können stattdessen das Tool <code>propose_knowledge</code> nutzen.</p>
+      <p>Hast du oder dein Assistent etwas herausgefunden, das fehlt, zum Beispiel eine geänderte Regel des Repository-Checkers oder ein Problem mit einem Runner von GitHub Actions, dann öffne dort einen Pull Request. Das Format steht in der <a href="https://github.com/ioBroker/ai-knowledge/blob/main/AGENTS.md">AGENTS.md</a>, die Einträge sind auf Englisch. Agenten mit Schreib-Token können stattdessen das Tool <code>propose_knowledge</code> nutzen. Möchtest du keinen Pull Request öffnen, nimm das <a href="https://github.com/ioBroker/ai-knowledge/issues/new?template=knowledge.yml">Issue-Formular</a>.</p>
+      <h3 id="github">Neu bei GitHub?</h3>
+      <p>Du brauchst nur ein kostenloses GitHub-Konto. Git musst du nicht kennen.</p>
+      <ol class="steps">
+        <li>Leg auf <a href="https://github.com/signup">github.com/signup</a> ein Konto an und bestätige deine E-Mail-Adresse. GitHub erklärt die Schritte unter <a href="https://docs.github.com/de/get-started/start-your-journey/creating-an-account-on-github">Erstellen eines Kontos auf GitHub</a>.</li>
+        <li>Öffne das <a href="https://github.com/ioBroker/ai-knowledge/issues/new?template=knowledge.yml">Issue-Formular</a> und melde dich an.</li>
+        <li>Füll die Felder aus. Dein Assistent kann den Text für dich schreiben: „Schreib das auf Englisch für das Issue-Formular von ioBroker/ai-knowledge: Version, Symptom, Ursache, Lösung, Quellen.“</li>
+        <li>Lies den Text und klick auf <strong>Create</strong>. Ein Maintainer sieht ihn sich an und fragt dort vielleicht nach. GitHub meldet sich dann normalerweise per E-Mail.</li>
+      </ol>
+      <p>Dein GitHub-Name und der Text sind öffentlich. Wähl einen Benutzernamen, den jeder sehen darf, und lass Passwörter, IP-Adressen und Namen weg.</p>
     </section>
   </main>
 </div>
