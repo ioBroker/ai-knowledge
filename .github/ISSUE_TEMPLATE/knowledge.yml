@@ -1,0 +1,58 @@
+name: Report a pitfall
+description: Something in ioBroker behaves differently from the documentation, and you can show it.
+title: "knowledge: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search first with the [ioBroker RAG](https://iobroker.github.io/ai-knowledge/) and in the [existing entries](https://github.com/ioBroker/ai-knowledge/tree/main/knowledge).
+        If an open issue or pull request already covers it, a short comment there with your version is enough. If a merged entry covers it, a small pull request that updates `verified` and widens `applies_to` is better.
+        Write in English. No names, IP addresses, host names, object IDs of your installation or credentials.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The adapter or component and the version you checked.
+      placeholder: "javascript 10.7.4, js-controller 8.0.2"
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Symptom
+      description: What happens, and what did you expect? Add the exact error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: cause
+    attributes:
+      label: Cause
+      description: Why does it happen? Write "unknown" if you could not find out.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution
+      description: What solves or avoids it? A short code example helps.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source links
+      description: Evidence as https links, for example the line in the source code, the documentation or an issue.
+      placeholder: "https://github.com/ioBroker/..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the documentation and this repository first
+          required: true
+        - label: No personal data, credentials, IP addresses or details of one installation
+          required: true
+        - label: The text may be published under the MIT license
+          required: true
