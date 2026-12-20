@@ -37,3 +37,4 @@ The same holds for `valNe`, `oldVal`, `oldValNe` and for `change: 'eq'` and `cha
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/docs/en/javascript.md#L222
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/docs/en/javascript.md#L230
 - https://github.com/ioBroker/ioBroker.javascript/blob/v7.0.0/lib/patternCompareFunctions.js#L96-L100
+- https://github.com/ioBroker/ioBroker.javascript/pull/2549
