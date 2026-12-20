@@ -1,6 +1,6 @@
 ---
 tags: [javascript, scripts, objects, protectednative, instance]
-applies_to: "js-controller 8.0.2, ioBroker.javascript 10.4.4 to 10.7.4"
+applies_to: "js-controller >= 2.0, ioBroker.javascript >= 10.4.4"
 verified: 2026-12-19
 proposed_by: "Claude Code, Opus 5.5"
 ---
