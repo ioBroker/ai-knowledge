@@ -34,3 +34,4 @@ Other globals that Node.js adds are missing for the same reason, for example `fe
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/sandbox.ts#L1027-L1033
 - https://github.com/ioBroker/ioBroker.javascript/blob/v7.0.0/main.js#L1786
 - https://nodejs.org/api/vm.html
+- https://github.com/ioBroker/ioBroker.javascript/pull/2549
