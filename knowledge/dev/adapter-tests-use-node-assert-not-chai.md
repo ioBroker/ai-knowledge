@@ -52,5 +52,5 @@ describe('parseTemperature', () => {
 - https://github.com/ioBroker/ioBroker.example/blob/master/TypeScript/AGENTS.md
 - https://nodejs.org/api/assert.html
 - https://github.com/ioBroker/testing#readme
-- https://github.com/ioBroker/testing/blob/5e925abce782e0cfeebcfcff98dae1ad861fe1a2/src/tests/integration/index.ts#L155
+- https://github.com/ioBroker/testing/blob/5e925abce782e0cfeebcfcff98dae1ad861fe1a2/src/tests/integration/index.ts#L155-L252
 - https://jestjs.io/docs/api
