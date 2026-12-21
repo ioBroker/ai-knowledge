@@ -12,12 +12,14 @@ the rules below allow, in the root and in every other directory with its own `pa
 
 ## Rules
 
+These versions are a decision of the ioBroker maintainers, as of 2026-12-21:
+
 | What | Version |
 |---|---|
 | Base version of Node.js | the minimum in `engines.node` of the `package.json`. Without `engines`: 22.22.3 |
 | Packages | the newest release that runs on the base version, new major versions included |
 | `typescript` | stays on 6.x (`~6.0.3`), not 7 |
-| `@types/node`, `@tsconfig/node<major>` | the major version of the base: `^22` for `>=22.19.0` |
+| `@types/node`, `@tsconfig/node<major>` | the major version of the base: `^22` for every `>=22.x` |
 | GitHub Actions | the newest major version |
 
 - Do not raise `engines.node` only to get a newer package.
@@ -25,7 +27,7 @@ the rules below allow, in the root and in every other directory with its own `pa
   packages are only needed to build the GUI.
 - TypeScript: `typescript-eslint` 8.77.0 allows only `>=4.8.4 <6.1.0`. Check that range before you take a 6.1.
 - `@types/node`: a newer major version offers functions that the base version does not have. The repository checker reports it
-  (W0066).
+  (W0066), and the Dependabot configuration of create-adapter blocks it.
 
 The script `update-packages` in many ioBroker repositories does not know these rules. It runs plain `npm-check-updates`, which
 would raise `typescript` to 7 and `@types/node` to 26 (tested with ioBroker.javascript on 2026-12-21).
@@ -51,7 +53,7 @@ npx -y npm-check-updates --filter typescript,@types/node --target minor -u
 npm pkg delete engines
 ```
 
-Without `engines`, `--enginesNode` filters nothing. `--target minor` stays within the major version, so correct `typescript` and
+Without `engines`, `--enginesNode` filters nothing (tested with npm-check-updates 23.1.1). `--target minor` stays within the major version, so correct `typescript` and
 `@types/node` by hand if they are on a wrong one.
 
 Then update the lock file in each directory, with the base version of Node.js:
@@ -84,7 +86,7 @@ git ls-remote --tags --refs --sort=-v:refname https://github.com/actions/checkou
 
 ## Sources
 
-- https://github.com/raineorshine/npm-check-updates/blob/v23.1.1/README.md#L270-L285
+- https://github.com/raineorshine/npm-check-updates/blob/v23.1.1/README.md#L276-L412
 - https://github.com/typescript-eslint/typescript-eslint/blob/v8.77.0/packages/typescript-eslint/package.json#L60-L63
 - https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/src-admin/package.json
 - https://github.com/ioBroker/ioBroker.repochecker/blob/7156745b36e014b419978126923d4e1d31cf9a5b/lib/M0000_PackageJson.js#L1495-L1535
