@@ -20,8 +20,8 @@ the next restart the adapter cannot log in. The javascript adapter only logs at 
 `getObject(id)` without a callback reads the cache of the javascript adapter. At its start the adapter fills this cache with
 `getObjectList`, which does not remove the protected fields, so the object is complete at first. As soon as the instance is
 changed from outside the script, for example in the admin, or with `extendObject`, the incomplete object replaces it.
-`getObject(id, callback)` always returns the incomplete object. A script that worked in a test can therefore delete the
-password later.
+`getObject(id, callback)` asks js-controller, so the protected fields are missing. It also replaces the complete object in
+the cache with this incomplete one. A script that worked in a test can therefore delete the password later.
 
 Tested with js-controller 8.0.2 and a script in javascript 10.7.4: after a change from outside, and after a read with a
 callback, `setObject` stored the instance without its password. In the source code, javascript 10.4.4 does the same.
@@ -31,7 +31,7 @@ callback, `setObject` stored the instance without its password. In the source co
 Use `extendObject` and pass only the setting that changes. js-controller then reads the complete stored object itself and
 merges the change into it, so the protected fields stay. Changing the setting in the admin is safe as well.
 
-`setObject` and `extendObject` work only when "Enable command setObject" is switched on in the settings of the javascript
+`setObject` and `extendObject` work only when `Enable command "setObject"` is switched on in the settings of the javascript
 adapter.
 
 `extendObject` usually merges arrays by index, so a shorter list keeps the last entries of the old one: `[1, 2, 3]` extended
