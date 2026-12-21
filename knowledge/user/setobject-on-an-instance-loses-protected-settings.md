@@ -23,6 +23,9 @@ changed from outside the script, for example in the admin, or with `extendObject
 `getObject(id, callback)` always returns the incomplete object. A script that worked in a test can therefore delete the
 password later.
 
+Tested with js-controller 8.0.2 and a script in javascript 10.7.4: after a change from outside, and after a read with a
+callback, `setObject` stored the instance without its password. In the source code, javascript 10.4.4 does the same.
+
 ## What to do
 
 Use `extendObject` and pass only the setting that changes. js-controller then reads the complete stored object itself and
@@ -62,7 +65,7 @@ names it logs are missing in `native`, so `setObject` would delete them:
 - https://github.com/ioBroker/ioBroker.js-controller/blob/v8.0.2/packages/adapter/src/lib/adapter/adapter.ts#L4764-L4785
 - https://github.com/ioBroker/ioBroker.js-controller/blob/v8.0.2/packages/adapter/src/lib/adapter/constants.ts#L15
 - https://github.com/ioBroker/ioBroker.js-controller/blob/v8.0.2/packages/db-objects-redis/src/lib/objects/objectsInRedisClient.ts#L5626-L5668
-- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/main.ts#L988-L993
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/main.ts#L2797-L2799
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/main.ts#L2943-L2960
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/sandbox.ts#L3596-L3684
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/sandbox.ts#L6389-L6423
