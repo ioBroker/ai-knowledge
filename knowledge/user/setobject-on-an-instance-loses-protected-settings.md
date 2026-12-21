@@ -28,7 +28,8 @@ password later.
 Use `extendObject` and pass only the setting that changes. js-controller then reads the complete stored object itself and
 merges the change into it, so the protected fields stay. Changing the setting in the admin is safe as well.
 
-Both functions work only when "Enable command setObject" is switched on in the settings of the javascript adapter.
+`setObject` and `extendObject` work only when "Enable command setObject" is switched on in the settings of the javascript
+adapter.
 
 `extendObject` usually merges arrays by index, so a shorter list keeps the last entries of the old one: `[1, 2, 3]` extended
 with `[9]` gives `[9, 2, 3]` (tested with js-controller 8.0.2). Change such a setting in the admin.
