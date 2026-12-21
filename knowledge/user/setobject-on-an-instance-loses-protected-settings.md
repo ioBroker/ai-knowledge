@@ -28,8 +28,10 @@ password later.
 Use `extendObject` and pass only the setting that changes. js-controller then reads the complete stored object itself and
 merges the change into it, so the protected fields stay. Changing the setting in the admin is safe as well.
 
-Arrays are usually merged by index: with `extendObject`, a shorter list keeps the last entries of the old one. Change such a
-setting in the admin.
+Both functions work only when "Enable command setObject" is switched on in the settings of the javascript adapter.
+
+`extendObject` usually merges arrays by index, so a shorter list keeps the last entries of the old one: `[1, 2, 3]` extended
+with `[9]` gives `[9, 2, 3]` (tested with js-controller 8.0.2). Change such a setting in the admin.
 
 ## Example
 
@@ -59,7 +61,8 @@ names it logs are missing in `native`, so `setObject` would delete them:
 - https://github.com/ioBroker/ioBroker.js-controller/blob/v8.0.2/packages/adapter/src/lib/adapter/adapter.ts#L4764-L4785
 - https://github.com/ioBroker/ioBroker.js-controller/blob/v8.0.2/packages/adapter/src/lib/adapter/constants.ts#L15
 - https://github.com/ioBroker/ioBroker.js-controller/blob/v8.0.2/packages/db-objects-redis/src/lib/objects/objectsInRedisClient.ts#L5626-L5668
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/main.ts#L988-L993
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/main.ts#L2943-L2960
 - https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/sandbox.ts#L3596-L3684
-- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/sandbox.ts#L6391-L6401
+- https://github.com/ioBroker/ioBroker.javascript/blob/v10.7.4/src/lib/sandbox.ts#L6389-L6423
 - https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/adaptersecurity.md
