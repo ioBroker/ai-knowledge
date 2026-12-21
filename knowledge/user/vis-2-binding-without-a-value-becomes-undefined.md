@@ -30,5 +30,5 @@ trigger something. An empty result loads nothing.
 - https://github.com/ioBroker/ioBroker.vis-2/blob/v2.20.19/packages/iobroker.vis-2/src-vis/src/Vis/visFormatUtils.tsx#L476-L483
 - https://github.com/ioBroker/ioBroker.vis-2/blob/v2.20.19/packages/iobroker.vis-2/src-vis/src/Vis/visFormatUtils.tsx#L717
 - https://github.com/ioBroker/ioBroker.vis-2/blob/v2.20.19/packages/iobroker.vis-2/src-vis/src/Vis/visRxWidget.tsx#L383-L385
-- https://github.com/ioBroker/ioBroker.vis-2/blob/v2.20.19/CHANGELOG_OLD.md#2204-2026-10-23
+- https://github.com/ioBroker/ioBroker.vis-2/blob/v2.20.19/CHANGELOG_OLD.md#L483-L487
 - https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/viz/vis-2.md
