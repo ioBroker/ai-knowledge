@@ -7,7 +7,7 @@ proposed_by: "Claude Code, Opus 5.6"
 
 # Sentry is unreachable: ignore the failed Sentry step of the deploy job for now
 
-**Temporary entry.** The Sentry server of ioBroker, `sentry.iobroker.net`, has often been unreachable since 2026-12-15. A maintainer decided on 2026-12-23: ignore a failed Sentry step until the server runs reliably again. This entry is deleted then.
+**Temporary entry.** The Sentry server of ioBroker, `sentry.iobroker.net`, has often been unreachable since 2026-12-15. A maintainer decided on 2026-12-23: ignore a failed Sentry step until the server runs reliably again. This entry is deleted then. If `verified` is more than a few weeks old, check the server first (see the end).
 
 ## Symptom
 
@@ -32,13 +32,13 @@ npm view iobroker.<adapter> version --prefer-online
 gh release view v<version> --repo <owner>/<repository>
 ```
 
-If both show the new version, the release is done. Report it as successful and mention the Sentry step in one sentence.
+Only if both show the new version, the release is done: report it as successful and mention the Sentry step in one sentence. If one of them is missing, something else failed too.
 
 ## What not to do
 
 - Do not re-run the deploy job. It starts again with `npm publish` and now fails there: `You cannot publish over the previously published versions`. This happened with ioBroker.mqtt 9.5.2.
 - Do not release another version or move the tag because of it.
-- Do not remove `sentry: true` or the other Sentry options from the workflow, and do not change the adapter code.
+- Do not remove working Sentry options from the workflow because of the outage, and do not change the adapter code. A repository without the secret `SENTRY_AUTH_TOKEN` is a different case: there `sentry: true` does not belong in the workflow.
 
 ## When this does not apply
 
