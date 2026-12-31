@@ -1,10 +1,10 @@
 ---
 tags: [dependencies, update-packages, npm, typescript, github-actions]
-verified: 2026-12-21
+verified: 2026-12-31
 proposed_by: "Claude Code, Opus 5.5"
 ---
 
-# Update packages of an ioBroker repository: Node.js from engines, TypeScript 6, GitHub Actions too
+# Update packages of an ioBroker repository: Node.js 22.22.2 or newer, TypeScript 6, GitHub Actions too
 
 "Update the packages according to ai-knowledge" (German: "Update Pakete nach ai-knowledge") means: raise all packages as far as
 the rules below allow, in the root and in every other directory with its own `package.json` (`src-admin`, `src-editor`,
@@ -12,19 +12,20 @@ the rules below allow, in the root and in every other directory with its own `pa
 
 ## Rules
 
-These versions are a decision of the ioBroker maintainers, as of 2026-12-21:
+These versions are a decision of the ioBroker maintainers, as of 2026-12-21 (Node.js: 2026-12-31):
 
 | What | Version |
 |---|---|
-| Base version of Node.js | the minimum in `engines.node` of the `package.json`. Without `engines`: 22.22.3 |
+| Base version of Node.js | 22.22.2, the minimum of js-controller 8. If `engines.node` of the `package.json` asks for a newer version: that one |
 | Packages | the newest release that runs on the base version, new major versions included |
 | `typescript` | stays on 6.x (`~6.0.3`), not 7 |
 | `@types/node`, `@tsconfig/node<major>` | the major version of the base: `^22` for every `>=22.x` |
 | GitHub Actions | the newest major version |
 
-- Do not raise `engines.node` only to get a newer package.
-- `src-*` directories usually have no `engines`, so 22.22.3 applies there, even if the root allows an older Node.js. Their
-  packages are only needed to build the GUI.
+- If `engines.node` allows an older Node.js, e.g. `>=22` or `>=22.19.0`, raise it to `>=22.22.2`. Otherwise packages like
+  `@iobroker/types` 8, which requires `>=22.22.2`, would stay back.
+- Do not raise `engines.node` further only to get a newer package.
+- `src-*` directories usually have no `engines`, so 22.22.2 applies there. Their packages are only needed to build the GUI.
 - TypeScript: `typescript-eslint` 8.77.0 allows only `>=4.8.4 <6.1.0`. Check that range before you take a 6.1.
 - `@types/node`: a newer major version offers functions that the base version does not have. The repository checker reports it
   (W0066), and the Dependabot configuration of create-adapter blocks it.
@@ -44,7 +45,7 @@ Run this in each of them:
 
 ```bash
 # only if this package.json has no "engines": npm-check-updates needs the base version there
-npm pkg set 'engines.node=>=22.22.3'
+npm pkg set 'engines.node=>=22.22.2'
 
 npx -y npm-check-updates --enginesNode --reject typescript,@types/node -u
 npx -y npm-check-updates --filter typescript,@types/node --target minor -u
@@ -86,6 +87,7 @@ git ls-remote --tags --refs --sort=-v:refname https://github.com/actions/checkou
 
 ## Sources
 
+- https://github.com/ioBroker/ioBroker.js-controller/blob/v8.0.5/packages/controller/package.json
 - https://github.com/raineorshine/npm-check-updates/blob/v23.1.1/README.md#L276-L412
 - https://github.com/typescript-eslint/typescript-eslint/blob/v8.77.0/packages/typescript-eslint/package.json#L60-L63
 - https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/src-admin/package.json
@@ -95,4 +97,3 @@ git ls-remote --tags --refs --sort=-v:refname https://github.com/actions/checkou
 - https://docs.npmjs.com/cli/v11/using-npm/config#engine-strict
 - https://github.com/npm/npm-install-checks/blob/v9.0.0/lib/index.js#L5-L24
 - https://github.com/actions/setup-node/releases/tag/v5.0.0
-- https://github.com/github/codeql-action/releases/latest
