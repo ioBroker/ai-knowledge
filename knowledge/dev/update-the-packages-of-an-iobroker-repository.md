@@ -94,6 +94,6 @@ git ls-remote --tags --refs --sort=-v:refname https://github.com/actions/checkou
 - https://github.com/ioBroker/ioBroker.repochecker/blob/7156745b36e014b419978126923d4e1d31cf9a5b/lib/M0000_PackageJson.js#L1495-L1535
 - https://github.com/ioBroker/create-adapter/blob/master/templates/_github/dependabot.yml.ts
 - https://github.com/ioBroker/ioBroker.javascript/blob/023090e0b48473b810fba4809834960920ef0c3a/package.json#L104
-- https://docs.npmjs.com/cli/v11/using-npm/config#engine-strict
 - https://github.com/npm/npm-install-checks/blob/v9.0.0/lib/index.js#L5-L24
 - https://github.com/actions/setup-node/releases/tag/v5.0.0
+- https://github.com/github/codeql-action/releases/latest
