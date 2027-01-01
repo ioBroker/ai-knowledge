@@ -20,21 +20,23 @@ Hosts, categories (enums such as rooms and functions), users and groups have the
 `@iobroker/gui-components` has ready components. Do not write a new one for the simple cases:
 
 - `TextWithIcon`: icon, name and color of one object. `value` is the object or its ID, then `list` holds the objects; `removePrefix` is added to a short ID.
-- `SelectWithIcon`: the same for a select.
+- `SelectWithIcon`: a select with icons. `list` holds the objects, `value` is the ID. With `removePrefix`, `value` may be the short ID, and the prefix is removed from the ID that `onChange` delivers.
 - `Icon`: only the picture. It draws an SVG data URL inline and shows a value of one or two characters as text (emoji).
 
-In jsonConfig the types `user`, `room` and `func` show the icons by themselves.
+In jsonConfig the types `room` and `func` show the icons by themselves.
 
 ## Pitfalls
 
 - Many host icons are dark drawings on a transparent background and cannot be seen in the dark themes. Put them on a white plate, as the host selector of admin does. An SVG with `currentColor` follows the text color.
-- Always have a fallback for a missing icon and for one that cannot be loaded (`onError`), else the names in a list are not aligned or a broken picture is shown.
-- The name stands next to the picture, so the picture is decoration: `alt=""` or `aria-hidden`.
+- Always have a fallback for a missing icon and for one that cannot be loaded (`onError`), else the names in a list are not aligned or a broken picture is shown. In lists, `reserveIconSpace` of `TextWithIcon` keeps the space of a missing icon free.
+- `SelectWithIcon` reads `list` only in its constructor. Render it only after the list is loaded, or change its `key` when the list changes.
+- The name stands next to the picture, so the picture is decoration. `Icon` drops an empty `alt` (`alt={props.alt || undefined}`) and has no prop `aria-hidden`, so put it into `<span aria-hidden="true">`. For your own `<img>`, `alt=""` is right.
 - A native `<option>` and a plain string for `title` or `confirm()` cannot hold a picture. Use the MUI `Select`, `Tooltip` and `Dialog`.
 
 ## Example
 
 ```tsx
+import { Storage as StorageIcon } from '@mui/icons-material';
 import { type AdminConnection, Icon, SelectWithIcon, TextWithIcon } from '@iobroker/gui-components';
 
 // one host, known by its name
@@ -42,11 +44,12 @@ const hosts = await socket.getCompactHosts();
 const icon = hosts.find(item => item._id === `system.host.${hostName}`)?.common.icon;
 
 {icon ? (
-    <Icon
-        src={icon}
-        alt=""
-        style={{ width: 20, height: 20, padding: 1, boxSizing: 'border-box', borderRadius: 3, background: '#fff' }}
-    />
+    <span aria-hidden="true">
+        <Icon
+            src={icon}
+            style={{ width: 20, height: 20, padding: 1, boxSizing: 'border-box', borderRadius: 3, background: '#fff' }}
+        />
+    </span>
 ) : (
     <StorageIcon style={{ width: 20, height: 20 }} />
 )}
@@ -61,9 +64,12 @@ const icon = hosts.find(item => item._id === `system.host.${hostName}`)?.common.
 
 ## Sources
 
+The repository ioBroker/adapter-react-v5 contains the package `@iobroker/gui-components`.
+
 - https://github.com/ioBroker/adapter-react-v5/blob/555950a20159ebd534528beef8f5b34467ed0828/src/Components/TextWithIcon.tsx#L30-L165
 - https://github.com/ioBroker/adapter-react-v5/blob/555950a20159ebd534528beef8f5b34467ed0828/src/Components/SelectWithIcon.tsx
 - https://github.com/ioBroker/adapter-react-v5/blob/555950a20159ebd534528beef8f5b34467ed0828/src/Components/Icon.tsx#L129-L240
 - https://github.com/ioBroker/ioBroker.js-controller/blob/5b02e07a546d6d5f424d54bbb7aa99c752b9eab2/packages/types-dev/objects.d.ts#L400
-- https://github.com/ioBroker/socket-client/blob/a7160418aad0992e10cab8b3dd834eb2fa6834bd/src/AdminConnection.ts
+- https://github.com/ioBroker/socket-client/blob/a7160418aad0992e10cab8b3dd834eb2fa6834bd/src/AdminConnection.ts (`getCompactHosts` with the cacheKey `hostsCompact`, `getUsers`)
 - https://github.com/ioBroker/ioBroker.admin/blob/0e6d32bc9/src-admin/src/components/HostSelectors.tsx
+- https://github.com/ioBroker/ioBroker.docs/blob/HEAD/docs/en/dev/adapterjsonconfig.md (jsonConfig types `room` and `func`)
